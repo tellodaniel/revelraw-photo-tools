@@ -1,0 +1,24 @@
+{
+  "name": "revelraw-photo-tools",
+  "version": "1.1.1",
+  "description": "Offline RAW storage, camera support, print size, looks, shoot search and XMP tools for RevelRaw.",
+  "homepage": "https://revelraw.com/agents",
+  "mcpName": "io.github.tellodaniel/revelraw-photo-tools",
+  "private": false,
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tellodaniel/revelraw-photo-tools.git"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "revelraw-photo-tools": "server.cjs"
+  },
+  "files": [
+    "server.cjs",
+    "manifest.json",
+    "THIRD-PARTY-NOTICES.txt"
+  ]
+}

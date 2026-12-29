@@ -1,0 +1,15 @@
+{
+  "manifest_version": "0.3",
+  "name": "revelraw-photo-tools",
+  "display_name": "RevelRaw Photo Tools",
+  "version": "1.1.1",
+  "description": "Estimate RAW storage, check Mac RAW compatibility, calculate print sizes, recommend RevelRaw 4.13 looks, build ⌘F shoot queries, and generate calibrated .xmp sidecars offline.",
+  "author": {"name": "RevelRaw", "url": "https://revelraw.com/"},
+  "homepage": "https://revelraw.com/agents",
+  "server": {
+    "type": "node",
+    "entry_point": "server.cjs",
+    "mcp_config": {"command": "node", "args": ["${__dirname}/server.cjs"]}
+  },
+  "compatibility": {"runtimes": {"node": ">=22.12.0"}}
+}

@@ -1,0 +1,26 @@
+name: Publish verified MCP bundle
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'tellodaniel/revelraw-photo-tools' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify publisher and released bundle, then register via GitHub OIDC
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/server.json" -o server.json
+          bundle=$(jq -er '.packages[0].identifier' server.json)
+          version=$(jq -er '.version' server.json)
+          test "$bundle" = "https://github.com/$GITHUB_REPOSITORY/releases/download/v$version/revelraw-photo-tools-$version.mcpb"
+          curl -fsSL "$bundle" -o server.mcpb
+          echo "$(jq -er '.packages[0].fileSha256' server.json)  server.mcpb" | sha256sum -c -
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.55/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo "7c9f89c22990dc13766590bf4f7141973c4e094e31a8a0e563e02b8d2ed8458f  publisher.tar.gz" | sha256sum -c -
+          tar -xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
