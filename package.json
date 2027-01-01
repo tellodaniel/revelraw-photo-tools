@@ -1,6 +1,6 @@
 {
   "name": "revelraw-photo-tools",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Offline RAW storage, camera support, print size, looks, shoot search and XMP tools for RevelRaw.",
   "homepage": "https://revelraw.com/agents",
   "mcpName": "io.github.tellodaniel/revelraw-photo-tools",

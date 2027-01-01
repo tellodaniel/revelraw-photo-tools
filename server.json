@@ -3,7 +3,7 @@
   "name": "io.github.tellodaniel/revelraw-photo-tools",
   "title": "RevelRaw Photo Tools",
   "description": "Offline RAW storage, camera support, print size, looks, shoot search and XMP tools for RevelRaw.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "websiteUrl": "https://revelraw.com/agents",
   "repository": {
     "url": "https://github.com/tellodaniel/revelraw-photo-tools",
@@ -12,8 +12,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/tellodaniel/revelraw-photo-tools/releases/download/v1.1.1/revelraw-photo-tools-1.1.1.mcpb",
-      "fileSha256": "ca2b0960cdde347050b1bcf13b8ec394acd5a95c4155391e8e2e32f9204eab71",
+      "identifier": "https://github.com/tellodaniel/revelraw-photo-tools/releases/download/v1.2.0/revelraw-photo-tools-1.2.0.mcpb",
+      "fileSha256": "ce5c17de4e61b7a168581aaed9101ace48ec21ca8843886fe070cfef4f9833a7",
       "transport": {
         "type": "stdio"
       }
